@@ -50,7 +50,7 @@ h2. Установка Tomcat
 
 h2. Настройка Tomcat
 
-Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог web-apps/lor.
+Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог webapps/lor.
 
 Используем настройки tomcat по умолчанию.
 
@@ -58,7 +58,7 @@ h2. Настройка Tomcat
 
 Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
 
-bc.. <Context path="/">
+bc.. <Context path="/" docBase="/var/www/test-lor/webapps/lor">
 
 <Resource name="jdbc/lor" auth="Container"
           type="javax.sql.DataSource" driverClassName="org.postgresql.Driver"
@@ -73,12 +73,12 @@ p. при необходимости исправляем в этом файле
 
 h2. Компиляция и установка сайта
 
-Разворачиваем содержимое файла linux-storage.tar.gz в /var/www/test-lor/linux-storage.
+Разворачиваем содержимое файла linux-storage.tar.gz в /var/www/test-lor/webapps/lor/linux-storage.
 
 В корне дерева исходников сайта запускаем
 
 bc. $ ant
-$ ./install_beta /var/www/test-lor
+$ ./install_beta /var/www/test-lor/webapps
 
 далее в процессе работы с исходниками сайта повторяем эти комманды для того чтобы обновить рабочую копию 
 
