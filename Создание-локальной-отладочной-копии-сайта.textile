@@ -5,7 +5,7 @@ h2. Требуемое ПО
 Для запуска сайта необходимо следующее ПО: 
 
 * Java Development Kit. Основной сайт сейчас крутится на OpenJDK 1.6 (Sun JDK тоже подходит)
-* "Apache Tomcat 5.5":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на Sun JDK. Tomcat 6 мы не пробовали, сообщите plz о результате если попробуете.
+* "Apache Tomcat 5.5":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на правильный JDK (Sun JDK, OpenJDK подходит, gcj - нет). Tomcat 6 мы не пробовали, сообщите plz о результате если попробуете.
 * PostgreSQL 8.4 с расширением tsearch2, с пакетом совместимости со старым tsearch (пакет postgresql-contrib в Fedora). Чтобы работал tsearch2 (полнотекстовый поиск) нужно чтобы кластер БД был проинициализирован (initdb) с локалью ru_RU.UTF-8.
 * "Apache ANT":http://ant.apache.org. В Fedora можно поставить родной ANT (пакет ant). Еще нам понадобится junit task для ant, в Fedora он находится в пакете ant-junit (в Debian/Ubuntu он находится в пакете ant-optional) 
 
