@@ -16,16 +16,86 @@ h3. Опциональные компоненты
 
 h2. Получение исходных текстов
 
+Исходные тексты хранятся в "git":http://github.com/maxcom/lorsource. Вытащить их можно, например, так:
+
+bc. $ git clone git://github.com/maxcom/lorsource.git lorsource
+
 h2. Наполнение БД
+
+Предварительно PostgreSQL должен быть настроен на парольную аутентификацию пользователей пришедших на localhost по TCP (настройки находятся в pg_hba.conf который у меня лежит в /var/lib/pgsql/data, тип аутентификации password или md5)
+
+Создаем базу для сайта
+
+bc. $ createdb --encoding=UTF8 lor
+
+Создаем пользователей
+
+bc. $ createuser maxcom
+$ createuser linuxweb
+$ psql -c "alter user linuxweb password 'linuxweb'" template1
+
+(в дампе есть еще некоторые пользователи, их отсутствие можно игнорировать; пароль пользователя linuxweb при желании можно задать другой)
+
+Загружаем тестовые данные в базу
+
+bc. $ psql -f sql/demo.db lor
+
+Расчитываем статистику для оптимизатора запросов PostgreSQL
+
+bc. $ vacuumdb --analyze lor
 
 h2. Установка Tomcat
 
+Скачиваем последнюю сборку "tomcat 5.5":http://tomcat.apache.org/download-55.cgi. Дистрибутив разворачиваем сразу туда где он будет жить.
+
 h2. Настройка Tomcat
+
+Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог web-apps/lor.
+
+Используем настройки tomcat по умолчанию.
+
+Редактируем conf/server.xml, указав в нем параметр useBodyEncodingForURI="true" в настройках Connector'а HTTP (см. http://jug.org.ua/wiki/pages/viewpage.action?pageId=1551)
+
+Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
+
+bc.. <Context path="/">
+
+<Resource name="jdbc/lor" auth="Container"
+          type="javax.sql.DataSource" driverClassName="org.postgresql.Driver"
+          url="jdbc:postgresql://127.0.0.1:5432/lor"
+          username="linuxweb" password="linuxweb" maxActive="10" maxIdle="-1" maxWait="-1" removeAbandoned="true" removeAbandonedTimeout="600" logAbandoned="true"/>
+
+</Context>
+
+p. при необходимости исправляем в этом файле параметры доступа к БД (имя базы, имя пользователя, пароль).
+
+Добавляем JDBC драйвер PostgreSQL в каталог common/lib. Если у вас есть драйвер из дистрибутива - используйте его, если нет - возьмите из дерева исходников сайта lib/postgresql-jdbc-8.2.504.jar 
 
 h2. Компиляция и установка сайта
 
+Разворачиваем содержимое файла linux-storage.tar.gz в /var/www/test-lor/linux-storage.
+
+В корне дерева исходников сайта запускаем
+
+bc. $ ant
+$ ./install_beta /var/www/test-lor
+
+далее в процессе работы с исходниками сайта повторяем эти комманды для того чтобы обновить рабочую копию 
+
 h2. Настройка сайта
+
+Копируем файл /var/www/test-lor/webapps/lor/WEB-INF/config.properties.dist в config.properties.
 
 h2. Запуск
 
+Запускаем tomcat
+
+bc. $ bin/startup.sh
+
+В случае проблем с запуском и компиляцией нужно в первую очередь убедиться что первой в путях идет нужная нам Java (а не gcj). В Fedora7 необходимо обязательно установить все апдейты на пакеты связанный с Java (у которых в имени есть 'jpp').
+
+Заходим броузером и радуемся :-) 
+
 h2. Возможные проблемы
+
+При проблемах отрисовки captcha в первую очередь нужно добавить параметр "-Djava.awk.headless=true" параметры коммандной строки java 
