@@ -38,8 +38,6 @@ $ createuser linuxweb
 $ createuser jamwiki
 $ psql -c "alter user linuxweb password 'linuxweb'" template1
 
-(в дампе есть еще некоторые пользователи, их отсутствие можно игнорировать; пароль пользователя linuxweb при желании можно задать другой)
-
 Загружаем тестовые данные в базу
 
 bc. $ psql -f sql/demo.db lor
