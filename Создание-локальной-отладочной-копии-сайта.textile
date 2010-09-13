@@ -22,7 +22,10 @@ bc. $ git clone git://github.com/maxcom/lorsource.git lorsource
 
 h2. Наполнение БД
 
-Предварительно PostgreSQL должен быть настроен на парольную аутентификацию пользователей пришедших на localhost по TCP (настройки находятся в pg_hba.conf который у меня лежит в /var/lib/pgsql/data, тип аутентификации password или md5)
+Предварительно PostgreSQL должен быть настроен на парольную аутентификацию пользователей пришедших на localhost по TCP (настройки находятся в pg_hba.conf который у меня лежит в /var/lib/pgsql/data, тип аутентификации password или md5). Например:
+
+bc. # TYPE  DATABASE    USER        IP-ADDRESS        IP-MASK           METHOD
+host    all         all         127.0.0.1         255.255.255.255   md5
 
 Создаем базу для сайта
 
@@ -47,6 +50,10 @@ bc. $ vacuumdb --analyze lor
 h2. Установка Tomcat
 
 Скачиваем последнюю сборку "tomcat 5.5":http://tomcat.apache.org/download-55.cgi. Дистрибутив разворачиваем сразу туда где он будет жить.
+
+В производных от дебиана дистрибутивах можно использовать apt-get:
+
+bc. apt-get install tomcat5.5 tomcat5.5-admin
 
 h2. Настройка Tomcat
 
@@ -84,7 +91,11 @@ $ ./install_beta /var/www/test-lor/webapps
 
 h2. Настройка сайта
 
-Копируем файл /var/www/test-lor/webapps/lor/WEB-INF/config.properties.dist в config.properties.
+Копируем файл /var/www/test-lor/webapps/lor/WEB-INF/config.properties.dist в config.properties. При необходимости, вносим изменения:
+
+bc. MainUrl=http://localhost:8180/
+PathPrefix=/var/www/test-lor/webapps/lor/
+HTMLPathPrefix=/var/www/test-lor/webapps/lor/
 
 h2. Запуск
 
@@ -99,3 +110,5 @@ bc. $ bin/startup.sh
 h2. Возможные проблемы
 
 При проблемах отрисовки captcha в первую очередь нужно добавить параметр "-Djava.awk.headless=true" параметры коммандной строки java 
+
+Если используется общесистемная установка Tomcat, могут возникнуть проблемы с доступом к файлам. В этом случае  рекомендуется рекурсивно менять хозяина /var/www/test-lor/webapps/lor на tomcat55 (повторять после каждого запуска install_beta - или запускать этот скрипт через su/sudo).
