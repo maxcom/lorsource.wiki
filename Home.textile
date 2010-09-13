@@ -1,1 +1,1 @@
-Welcome to the lorsource wiki!
+Welcome to the "lorsource wiki":http://svn.linux.org.ru/cgi-bin/trac.fcgi!
