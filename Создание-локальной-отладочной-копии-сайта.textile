@@ -56,6 +56,10 @@ bc. apt-get install tomcat6 tomcat6-admin
 
 h2. Настройка Tomcat
 
+Рекомендуется (но не обязательно) добавить в коммандную строку запуска java настройку логирования клиента memcached:
+
+bc. -Dnet.spy.log.LoggerImpl=net.spy.memcached.compat.log.Log4JLogger
+
 Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог webapps/lor.
 
 Используем настройки tomcat по умолчанию.
