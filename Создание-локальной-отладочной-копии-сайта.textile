@@ -64,7 +64,7 @@ bc. -Dnet.spy.log.LoggerImpl=net.spy.memcached.compat.log.Log4JLogger
 
 Используем настройки tomcat по умолчанию.
 
-Редактируем conf/server.xml, указав в нем параметр useBodyEncodingForURI="true" в настройках Connector'а HTTP (см. http://jug.org.ua/wiki/pages/viewpage.action?pageId=1551)
+Редактируем conf/server.xml, указав в нем параметр URIEncoding="UTF-8" в настройках Connector'а HTTP (без этого не будут работать ссылки с русскими буквами, а так же поиск и wiki)
 
 Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
 
