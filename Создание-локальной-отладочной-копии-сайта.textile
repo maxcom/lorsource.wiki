@@ -46,6 +46,8 @@ bc. $ psql -f sql/demo.db lor
 
 bc. $ vacuumdb --analyze lor
 
+В тестовой базе пароли всех пользователей - "passwd"
+
 h2. Установка Tomcat
 
 Скачиваем последнюю сборку "tomcat 6":http://tomcat.apache.org/download-55.cgi. Дистрибутив разворачиваем сразу туда где он будет жить.
