@@ -6,7 +6,7 @@ h2. Требуемое ПО
 
 * Java Development Kit. Основной сайт сейчас крутится на OpenJDK 1.6 (Sun JDK тоже подходит)
 * "Apache Tomcat 6":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на правильный JDK (Sun JDK, OpenJDK подходит, gcj - нет). На Tomcat 5.5 тоже скорее всего заработаем (сайт работал на нем до ноября 2009, потом обновились). Для отладочных целей так же можно использовать сборку tomcat c http://tomcat.apache.org/ и запускать ее руками под собственным пользователем.
-* PostgreSQL 8.4.
+* PostgreSQL 8.4. На PostgreSQL 9 тоже работает, но на сайте сейчас 8.4
 * "Apache ANT":http://ant.apache.org. В Fedora можно поставить родной ANT (пакет ant). Еще нам понадобится junit task для ant, в Fedora он находится в пакете ant-junit (в Debian/Ubuntu он находится в пакете ant-optional) 
 
 h3. Опциональные компоненты
