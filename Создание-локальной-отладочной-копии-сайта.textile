@@ -62,6 +62,10 @@ h2. Настройка Tomcat
 
 bc. -Dnet.spy.log.LoggerImpl=net.spy.memcached.compat.log.Log4JLogger
 
+Так же стоит добавить вот такие параметры для того чтобы не заканчивался PermGen при обновлении запущенного приложения (redeploy'е):
+
+bc. -XX:+CMSClassUnloadingEnabled -XX:+CMSPermGenSweepingEnabled
+
 Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог webapps/lor.
 
 Используем настройки tomcat по умолчанию.
