@@ -49,8 +49,6 @@ bc. $ vacuumdb --analyze lor
 
 h2. Компиляция и установка сайта
 
-Разворачиваем содержимое файла linux-storage.tar.gz в /var/www/test-lor/webapps/lor/linux-storage.
-
 В корне дерева исходников сайта запускаем для сборки проекта
 
 bc. $ mvn package
