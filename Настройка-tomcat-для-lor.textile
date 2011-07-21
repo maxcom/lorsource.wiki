@@ -1,0 +1,39 @@
+h2. Установка Tomcat
+
+Скачиваем последнюю сборку "tomcat 6":http://tomcat.apache.org/download-55.cgi. Дистрибутив разворачиваем сразу туда где он будет жить.
+
+В производных от дебиана дистрибутивах можно использовать apt-get:
+
+bc. apt-get install tomcat6 tomcat6-admin
+
+h2. Настройка Tomcat
+
+Рекомендуется (но не обязательно) добавить в коммандную строку запуска java настройку логирования клиента memcached:
+
+bc. -Dnet.spy.log.LoggerImpl=net.spy.memcached.compat.log.Log4JLogger
+
+Так же стоит добавить вот такие параметры для того чтобы не заканчивался PermGen при обновлении запущенного приложения (redeploy'е):
+
+bc. -XX:+CMSClassUnloadingEnabled -XX:+CMSPermGenSweepingEnabled
+
+Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог webapps/lor.
+
+Используем настройки tomcat по умолчанию.
+
+Редактируем conf/server.xml, указав в нем параметр URIEncoding="UTF-8" в настройках Connector'а HTTP (без этого не будут работать ссылки с русскими буквами, а так же поиск и wiki)
+
+Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
+
+bc.. <Context path="/" docBase="/var/www/test-lor/webapps/lor">
+
+<Resource name="jdbc/lor" auth="Container"
+          type="javax.sql.DataSource" driverClassName="org.postgresql.Driver"
+          url="jdbc:postgresql://127.0.0.1:5432/lor"
+          username="linuxweb" password="linuxweb" maxActive="10" maxIdle="-1" maxWait="-1" removeAbandoned="true" removeAbandonedTimeout="600" logAbandoned="true"/>
+
+</Context>
+
+p. при необходимости исправляем в этом файле параметры доступа к БД (имя базы, имя пользователя, пароль).
+
+Добавляем JDBC драйвер PostgreSQL в каталог common/lib. Если у вас есть драйвер из дистрибутива - используйте его, если нет - возьмите из дерева исходников сайта lib/postgresql-jdbc-8.2.504.jar 
+
