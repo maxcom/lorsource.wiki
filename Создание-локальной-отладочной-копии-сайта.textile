@@ -5,7 +5,6 @@ h2. Требуемое ПО
 Для запуска сайта необходимо следующее ПО: 
 
 * Java Development Kit. Основной сайт сейчас крутится на OpenJDK 1.6 (Sun JDK тоже подходит)
-* "Apache Tomcat 6":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на правильный JDK (Sun JDK, OpenJDK подходит, gcj - нет). На Tomcat 5.5 тоже скорее всего заработаем (сайт работал на нем до ноября 2009, потом обновились). Для отладочных целей так же можно использовать сборку tomcat c http://tomcat.apache.org/ и запускать ее руками под собственным пользователем.
 * PostgreSQL 8.4. На PostgreSQL 9 тоже работает, но на сайте сейчас 8.4
 * "Apache Maven":http://maven.apache.org. В Fedora можно поставить родной Maven.
 
@@ -48,83 +47,18 @@ bc. $ vacuumdb --analyze lor
 
 В тестовой базе пароли всех пользователей - "passwd"
 
-h2. Установка Tomcat
-
-Скачиваем последнюю сборку "tomcat 6":http://tomcat.apache.org/download-55.cgi. Дистрибутив разворачиваем сразу туда где он будет жить.
-
-В производных от дебиана дистрибутивах можно использовать apt-get:
-
-bc. apt-get install tomcat6 tomcat6-admin
-
-h2. Настройка Tomcat
-
-Рекомендуется (но не обязательно) добавить в коммандную строку запуска java настройку логирования клиента memcached:
-
-bc. -Dnet.spy.log.LoggerImpl=net.spy.memcached.compat.log.Log4JLogger
-
-Так же стоит добавить вот такие параметры для того чтобы не заканчивался PermGen при обновлении запущенного приложения (redeploy'е):
-
-bc. -XX:+CMSClassUnloadingEnabled -XX:+CMSPermGenSweepingEnabled
-
-Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог webapps/lor.
-
-Используем настройки tomcat по умолчанию.
-
-Редактируем conf/server.xml, указав в нем параметр URIEncoding="UTF-8" в настройках Connector'а HTTP (без этого не будут работать ссылки с русскими буквами, а так же поиск и wiki)
-
-Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
-
-bc.. <Context path="/" docBase="/var/www/test-lor/webapps/lor">
-
-<Resource name="jdbc/lor" auth="Container"
-          type="javax.sql.DataSource" driverClassName="org.postgresql.Driver"
-          url="jdbc:postgresql://127.0.0.1:5432/lor"
-          username="linuxweb" password="linuxweb" maxActive="10" maxIdle="-1" maxWait="-1" removeAbandoned="true" removeAbandonedTimeout="600" logAbandoned="true"/>
-
-</Context>
-
-p. при необходимости исправляем в этом файле параметры доступа к БД (имя базы, имя пользователя, пароль).
-
-Добавляем JDBC драйвер PostgreSQL в каталог common/lib. Если у вас есть драйвер из дистрибутива - используйте его, если нет - возьмите из дерева исходников сайта lib/postgresql-jdbc-8.2.504.jar 
-
 h2. Компиляция и установка сайта
 
 Разворачиваем содержимое файла linux-storage.tar.gz в /var/www/test-lor/webapps/lor/linux-storage.
 
-В корне дерева исходников сайта запускаем
+В корне дерева исходников сайта запускаем для сборки проекта
 
 bc. $ mvn package
-$ ./install_beta /var/www/test-lor/webapps
-
-далее в процессе работы с исходниками сайта повторяем эти комманды для того чтобы обновить рабочую копию 
-
-После выполнения этих команд в каталоге с деревом исходников появится директория ivy-lib. В нем лежат необходимые jar-архивы, которые нужно положить в common/lib. В Убунте при использовании tomcat6 из репозитория библиотеки лежат в /usr/share/tomcat6/lib.
-
-Для корректной работы с tomcat6 необходимо предоставить сервлету доступ к БД. Для этого в файл catalina.policy нужно добавить
-
-bc. grant {
-  permission java.security.AllPermission;
-}
-
-
-h2. Настройка сайта
-
-Копируем файл /var/www/test-lor/webapps/lor/WEB-INF/config.properties.dist в config.properties. При необходимости, вносим изменения:
-
-bc. MainUrl=http://localhost:8180/
-PathPrefix=/var/www/test-lor/webapps/lor/
-HTMLPathPrefix=/var/www/test-lor/webapps/lor/
 
 h2. Запуск
 
-Запускаем tomcat
+Для запуска тестового сервера на порту 8080
 
-bc. $ bin/startup.sh
-
-В случае проблем с запуском и компиляцией нужно в первую очередь убедиться что первой в путях идет нужная нам Java (а не gcj).
+bc. $ mvn jetty:run
 
 Заходим броузером и радуемся :-) 
-
-h2. Возможные проблемы
-
-Если используется общесистемная установка Tomcat, могут возникнуть проблемы с доступом к файлам. В этом случае  рекомендуется рекурсивно менять хозяина /var/www/test-lor/webapps/lor на tomcat55 (повторять после каждого запуска install_beta - или запускать этот скрипт через su/sudo).
