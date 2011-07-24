@@ -6,7 +6,7 @@ h2. Требуемое ПО
 
 * Java Development Kit. Основной сайт сейчас крутится на OpenJDK 1.6 (Sun JDK тоже подходит)
 * PostgreSQL 8.4. На PostgreSQL 9 тоже работает, но на сайте сейчас 8.4
-* "Apache Maven":http://maven.apache.org. В Fedora можно поставить родной Maven.
+* "Apache Maven":http://maven.apache.org. Внимание! Maven из пакета дистрибутива Fedora похоже как-то не правильно собран, с ним возникает конфликт библиотеки slf4j при запуске тестового сервера. Используйте сборку с apache.org.
 
 h3. Опциональные компоненты
 
