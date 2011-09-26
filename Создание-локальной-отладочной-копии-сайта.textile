@@ -18,7 +18,7 @@ h2. Получение исходных текстов
 Исходные тексты хранятся в "git":http://github.com/maxcom/lorsource. Вытащить их можно, например, так:
 
 bc. $ git clone git://github.com/maxcom/lor-jamwiki.git
-bc. $ git clone git://github.com/maxcom/lorsource.git
+$ git clone git://github.com/maxcom/lorsource.git
 
 h2. Наполнение БД
 
