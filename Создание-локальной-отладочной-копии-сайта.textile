@@ -26,22 +26,22 @@ h2. Наполнение БД
 bc. # TYPE  DATABASE    USER        IP-ADDRESS        IP-MASK           METHOD
 host    all         all         127.0.0.1         255.255.255.255   md5
 
-Создаём БД для сайта
+Создаём БД для сайта:
 
 bc. $ createdb --encoding=UTF8 lor
 
-Создаём пользователей
+Создаём пользователей:
 
 bc. $ createuser maxcom
 $ createuser linuxweb
 $ createuser jamwiki
 $ psql -c "alter user linuxweb password 'linuxweb'" template1
 
-Загружаем тестовые данные в базу
+Загружаем тестовые данные в БД:
 
 bc. $ psql -f sql/demo.db lor
 
-Рассчитываем статистику для оптимизатора запросов PostgreSQL
+Рассчитываем статистику для оптимизатора запросов PostgreSQL:
 
 bc. $ vacuumdb --analyze lor
 
