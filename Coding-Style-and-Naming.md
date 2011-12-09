@@ -9,7 +9,7 @@
 = Названия классов =
 
 * @Controller: должен оканчиваться на Controller, например UserModificationController.
-* Dao: окачивается на Dao, например UserDao
+* Dao (@Repository): окачивается на Dao, например UserDao
 * Данные формы (@ModelAttribute для формы): оканчивается на Request, например AddCommentRequest
 * Валидатор формы: оканчивается на RequestValidator, например AddCommentRequestValidator
 * Базовый доменный объект: без окончания, например User и Comment
