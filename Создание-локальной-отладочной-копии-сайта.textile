@@ -42,6 +42,10 @@ $ psql -c "alter user jamwiki password 'jamwiki'" template1
 
 bc. $ psql -f sql/demo.db lor
 
+Запускаем миграцию БД на последнюю версию (автоматически запускается перед запуском интеграционных тестов)
+
+bc. $ mvn liquibase:update
+
 Рассчитываем статистику для оптимизатора запросов PostgreSQL:
 
 bc. $ vacuumdb --analyze lor
