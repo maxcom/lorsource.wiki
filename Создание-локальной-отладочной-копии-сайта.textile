@@ -37,6 +37,7 @@ $ createuser linuxweb
 $ createuser jamwiki
 $ psql -c "alter user linuxweb password 'linuxweb'" template1
 $ psql -c "alter user jamwiki password 'jamwiki'" template1
+$ psql -c "alter user maxcom password 'maxcom'" template1
 
 Загружаем тестовые данные в БД:
 
@@ -68,7 +69,7 @@ h2. Запуск
 
 bc. $ mvn jetty:run
 
-Заходим браузером и радуемся. 
+Заходим браузером по адресу http://127.0.0.1:8080 и радуемся. 
 
 h2. Поиск
 
