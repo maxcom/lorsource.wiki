@@ -4,7 +4,7 @@ h2. Требуемое ПО
 
 h3. Зависимости: 
 * Java Development Kit. Основной сайт сейчас работает на OpenJDK 1.6 (Sun JDK тоже подходит)
-* PostgreSQL 9.0 (9.1 тоже поддерживается, однако сайт пока живет на 9.0).
+* PostgreSQL 9.1.
 * "Apache Maven":http://maven.apache.org. 
 
 h3. Опциональные зависимости:
