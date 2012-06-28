@@ -30,7 +30,7 @@ bc. -Dorg.apache.el.parser.SKIP_IDENTIFIER_CHECK=true
 
 Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
 
-bc.. <Context useHttpOnly="false">
+bc.. <Context>
 
 <Resource name="jdbc/lor" auth="Container"
           type="javax.sql.DataSource" driverClassName="org.postgresql.Driver"
