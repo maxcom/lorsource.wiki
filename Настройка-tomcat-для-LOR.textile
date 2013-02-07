@@ -10,7 +10,7 @@ bc. apt-get install tomcat7 tomcat7-admin
 
 h2. Настройка Tomcat
 
-Рекомендуется (но не обязательно) добавить в коммандную строку запуска java настройку логирования клиента memcached:
+Рекомендуется (но не обязательно) добавить в командную строку запуска java настройку логирования клиента memcached:
 
 bc. -Dnet.spy.log.LoggerImpl=net.spy.memcached.compat.log.Log4JLogger
 
@@ -48,4 +48,3 @@ p. при необходимости исправляем в этом файле
 bc. grant {
   permission java.security.AllPermission;
 }
-
