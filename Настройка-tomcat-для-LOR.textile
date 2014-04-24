@@ -10,10 +10,6 @@ bc. apt-get install tomcat7 tomcat7-admin
 
 h2. Настройка Tomcat
 
-Рекомендуется (но не обязательно) добавить в командную строку запуска java настройку логирования клиента memcached:
-
-bc. -Dnet.spy.log.LoggerImpl=net.spy.memcached.compat.log.Log4JLogger
-
 Так же стоит добавить вот такие параметры для того чтобы не заканчивался PermGen при обновлении запущенного приложения (redeploy'е):
 
 bc. -XX:+CMSClassUnloadingEnabled -XX:+CMSPermGenSweepingEnabled
