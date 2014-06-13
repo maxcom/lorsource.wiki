@@ -1,4 +1,4 @@
-"Apache Tomcat 7":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на правильный JDK (Sun JDK, OpenJDK подходит, gcj - нет). Для отладочных целей так же можно использовать сборку tomcat c http://tomcat.apache.org/ и запускать ее руками под собственным пользователем.
+"Apache Tomcat 7":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на правильный JDK (Sun JDK, OpenJDK подходит, gcj - нет). Для отладочных целей также можно использовать сборку tomcat c http://tomcat.apache.org/ и запускать ее руками под собственным пользователем.
 
 h2. Установка Tomcat
 
