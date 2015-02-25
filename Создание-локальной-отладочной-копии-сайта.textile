@@ -49,10 +49,6 @@ bc. $ vacuumdb --analyze lor
 
 h2. Компиляция и установка сайта
 
-Собираем jamwiki в каталоге lor-jamwiki:
-
-bc. $ mvn install
-
 В корне дерева исходников сайта (lorsource) запускаем для сборки проекта:
 
 bc. $ mvn package
@@ -80,6 +76,14 @@ h2. Wiki
 Исходные тексты хранятся в "git":http://github.com/maxcom/lor-jamwiki. Вытащить их можно, например, так:
 
 bc. $ git clone git://github.com/maxcom/lor-jamwiki.git
+
+Собираем jamwiki в каталоге lor-jamwiki:
+
+bc. $ mvn install
+
+Запускаем сайт с wiki
+
+bc. mvn -P jamwiki package jetty:run
 
 h2. Когда ваше изменение готово
 
