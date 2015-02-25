@@ -24,7 +24,7 @@ host    all         all         127.0.0.1         255.255.255.255   md5
 
 bc. $ createdb --encoding=UTF8 lor
 
-Создаём пользователей (для PostgreSQL 8.4/9.0 пользователь maxcom должен быть суперюзером, для 9.1 это уже не требуется):
+Создаём пользователей :
 
 bc. $ createuser -s -d -r maxcom # superuser
 $ createuser -S -D -R linuxweb
@@ -55,7 +55,7 @@ bc. $ mvn package
 
 также может потребоваться указать лимиты памяти для Java-машины. Обычно это нужно делать, если у вас менее 8Gb оперативной памяти
 
-bc. $ export MAVEN_OPTS="-Xmx1024m -XX:MaxPermSize=256M"
+bc. $ export MAVEN_OPTS="-Xmx1024m"
 
 h2. Запуск
 
