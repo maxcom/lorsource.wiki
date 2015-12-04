@@ -15,7 +15,7 @@ bc. $ git clone git://github.com/maxcom/lorsource.git
 
 h2. Наполнение БД
 
-Предварительно PostgreSQL должен быть настроен на парольную аутентификацию пользователей, пришедших на localhost по TCP (настройки находятся в pg_hba.conf который у меня лежит в /var/lib/pgsql/data, тип аутентификации password или md5). Например:
+Предварительно PostgreSQL должен быть настроен на парольную аутентификацию пользователей, пришедших на localhost по TCP (настройки находятся в pg_hba.conf, который у меня лежит в /var/lib/pgsql/data, тип аутентификации password или md5). Например:
 
 bc. # TYPE  DATABASE    USER        IP-ADDRESS        IP-MASK           METHOD
 host    all         all         127.0.0.1         255.255.255.255   md5
