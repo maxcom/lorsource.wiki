@@ -22,7 +22,7 @@ bc. -Dorg.apache.el.parser.SKIP_IDENTIFIER_CHECK=true
 
 Используем настройки tomcat по умолчанию.
 
-Редактируем conf/server.xml, указав в нем параметр URIEncoding="UTF-8" в настройках Connector'а HTTP (без этого не будут работать ссылки с русскими буквами, а так же поиск и wiki)
+Редактируем conf/server.xml, указав в нем параметр URIEncoding="UTF-8" в настройках Connector'а HTTP (без этого не будут работать ссылки с русскими буквами, а так же поиск).
 
 Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
 
