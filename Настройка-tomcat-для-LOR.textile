@@ -24,20 +24,8 @@ bc. -Dorg.apache.el.parser.SKIP_IDENTIFIER_CHECK=true
 
 Редактируем conf/server.xml, указав в нем параметр URIEncoding="UTF-8" в настройках Connector'а HTTP (без этого не будут работать ссылки с русскими буквами, а так же поиск).
 
-Добавляем контекст доступа к БД. Создаем файл conf/Catalina/localhost/ROOT.xml
-
-bc.. <Context>
-
-<Resource name="jdbc/lor" auth="Container"
-          type="javax.sql.DataSource" driverClassName="org.postgresql.Driver"
-          url="jdbc:postgresql://127.0.0.1:5432/lor"
-          username="linuxweb" password="linuxweb" maxActive="10" maxIdle="-1" maxWait="-1" removeAbandoned="true" removeAbandonedTimeout="600" logAbandoned="true"/>
-
-</Context>
-
-p. при необходимости исправляем в этом файле параметры доступа к БД (имя базы, имя пользователя, пароль).
-
-Добавляем JDBC драйвер PostgreSQL в каталог common/lib. Если у вас есть драйвер из дистрибутива - используйте его, если нет - возьмите из дерева исходников сайта lib/postgresql-jdbc-8.2.504.jar 
+Настройки сайта по-умолчанию находятся WEB-INF/config.properties.dist (в том числе настройки коннекта к БД). Если их
+нужно поправить то копируем их в WEB-INF/config.properties и исправляем там.
 
 Для корректной работы с tomcat6 необходимо предоставить сервлету доступ к БД. Для этого в файл catalina.policy нужно добавить
 
