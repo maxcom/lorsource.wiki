@@ -1,10 +1,10 @@
-"Apache Tomcat 7":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на правильный JDK (OpenJDK 8 или OracleJDK 8, gcj не подходит). Для отладочных целей также можно использовать сборку tomcat c http://tomcat.apache.org/ и запускать ее руками под собственным пользователем.
+"Apache Tomcat 7":http://tomcat.apache.org. В Fedora можно использовать Tomcat из поставки, только нужно перенастроить его на правильный JDK (OpenJDK 8 или OracleJDK 8, gcj не подходит). Для отладочных целей также можно использовать сборку tomcat c http://tomcat.apache.org/ и запускать её руками под собственным пользователем.
 
 h2. Установка Tomcat
 
 Скачиваем последнюю сборку "tomcat 7":http://tomcat.apache.org/. Дистрибутив разворачиваем сразу туда, где он будет жить.
 
-В производных от дебиана дистрибутивах можно использовать apt-get:
+В производных от Debian дистрибутивах можно использовать apt-get:
 
 bc. apt-get install tomcat7 tomcat7-admin
 
@@ -18,14 +18,13 @@ bc. -XX:+CMSClassUnloadingEnabled -XX:+CMSPermGenSweepingEnabled
 
 bc. -Dorg.apache.el.parser.SKIP_IDENTIFIER_CHECK=true
 
-Создаем каталог в который будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог webapps/lor.
+Создаём каталог, в котором будет жить отладочная копия сайта, например /var/www/test-lor. В нем сразу создаем подкаталог webapps/lor.
 
 Используем настройки tomcat по умолчанию.
 
 Редактируем conf/server.xml, указав в нем параметр URIEncoding="UTF-8" в настройках Connector'а HTTP (без этого не будут работать ссылки с русскими буквами, а так же поиск).
 
-Настройки сайта по-умолчанию находятся WEB-INF/config.properties.dist (в том числе настройки коннекта к БД). Если их
-нужно поправить то копируем их в WEB-INF/config.properties и исправляем там.
+Настройки сайта по умолчанию находятся WEB-INF/config.properties.dist (в том числе настройки коннекта к БД). Если их нужно поправить, то копируем их в WEB-INF/config.properties и исправляем там.
 
 Для корректной работы с tomcat6 необходимо предоставить сервлету доступ к БД. Для этого в файл catalina.policy нужно добавить
 
