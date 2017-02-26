@@ -32,7 +32,7 @@ $ createuser -S -D -R jamwiki
 $ psql -c "alter user linuxweb password 'linuxweb'" template1
 $ psql -c "alter user maxcom password 'maxcom'" template1
 
-Загружаем тестовые данные в БД:
+Переходим в корень дерева исходников (lorsource) и загружаем тестовые данные в БД:
 
 bc. $ psql -f sql/demo.db lor
 
