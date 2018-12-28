@@ -28,7 +28,6 @@ bc. $ createdb --encoding=UTF8 lor
 
 bc. $ createuser -s -d -r maxcom # superuser
 $ createuser -S -D -R linuxweb
-$ createuser -S -D -R jamwiki
 $ psql -c "alter user linuxweb password 'linuxweb'" template1
 $ psql -c "alter user maxcom password 'maxcom'" template1
 
