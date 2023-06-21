@@ -3,7 +3,7 @@ h2. Требуемое ПО
 Операционная система может быть любой, копию сайта можно поднять на Linux/BSD/etc или MacOS X.
 
 h3. Зависимости: 
-* Java Development Kit. Основной сайт сейчас работает на OpenJDK 1.8 (Oracle JDK тоже подходит)
+* Java Development Kit. Основной сайт сейчас работает на OpenJDK 17 (сайт работает на Temurin)
 * PostgreSQL 15 + пакет postgresql-contrib.
 * "Apache Maven 3.x":http://maven.apache.org. 
 
